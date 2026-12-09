@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  react:
+    image: node:20-alpine
+    container_name: react-encryption-tool
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    restart: unless-stopped
